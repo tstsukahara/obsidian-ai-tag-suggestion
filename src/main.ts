@@ -282,7 +282,7 @@ class TagPreviewModal extends Modal {
 				if (checkbox.checked) this.selected.add(candidate.tag);
 				else this.selected.delete(candidate.tag);
 			});
-			const details = row.createDiv();
+			const details = row.createSpan();
 			details.createEl("strong", { text: `#${candidate.tag}` });
 			details.createEl("small", { text: ` ${candidate.kind === "proper_noun" ? t("properNoun") as string : t("concept") as string}${candidate.reason ? ` ${candidate.reason}` : ""}` });
 		}
