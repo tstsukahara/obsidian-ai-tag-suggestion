@@ -68,7 +68,7 @@ const OUTPUT_FORMAT_INSTRUCTION = `Return only a JSON object in this format: {"t
 
 const DEFAULT_SETTINGS: PluginSettings = {
 	apiUrl: "https://api.openai.com/v1/chat/completions",
-	model: "gpt-4o-mini",
+	model: "gpt-6-luna",
 	secretName: "",
 	maxTags: 6,
 	systemPrompt: DEFAULT_SYSTEM_PROMPT_EN,
