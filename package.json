@@ -1,6 +1,6 @@
 {
   "name": "ai-tag-suggestion",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": true,
   "type": "module",
   "description": "Suggest important terms and named entities as Obsidian tags.",
