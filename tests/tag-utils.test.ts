@@ -23,5 +23,5 @@ test("reads supported frontmatter tags and rejects malformed values", () => {
 	assert.deepEqual(existingTagList(undefined), []);
 	assert.deepEqual(existingTagList("memo"), ["memo"]);
 	assert.deepEqual(existingTagList(["memo", "東京"]), ["memo", "東京"]);
-	assert.throws(() => existingTagList({ unexpected: true }), /文字列または文字列配列/);
+	assert.throws(() => existingTagList({ unexpected: true }), /must be a string or an array of strings/);
 });

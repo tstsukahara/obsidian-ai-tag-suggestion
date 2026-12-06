@@ -59,5 +59,5 @@ export function existingTagList(value: unknown): string[] {
 	if (Array.isArray(value) && value.every((tag) => typeof tag === "string")) {
 		return value;
 	}
-	throw new Error("YAML frontmatter の tags は文字列または文字列配列である必要があります。");
+	throw new Error("The YAML frontmatter tags field must be a string or an array of strings.");
 }

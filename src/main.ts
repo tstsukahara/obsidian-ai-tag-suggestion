@@ -64,10 +64,7 @@ const TEXT = {
 } as const;
 function t(key: keyof typeof TEXT.en): typeof TEXT.en[keyof typeof TEXT.en] { return TEXT[getLocale()][key] as typeof TEXT.en[keyof typeof TEXT.en]; }
 
-const OUTPUT_FORMAT_INSTRUCTION: Record<Locale, string> = {
-	ja: "出力はJSONオブジェクトのみ。形式: {\"tags\":[{\"tag\":\"タグ\",\"kind\":\"concept または proper_noun\",\"reason\":\"理由\"}]}。",
-	en: "Return only a JSON object in this format: {\"tags\":[{\"tag\":\"tag\",\"kind\":\"concept or proper_noun\",\"reason\":\"reason\"}]}.",
-};
+const OUTPUT_FORMAT_INSTRUCTION = `Return only a JSON object in this format: {"tags":[{"tag":"tag","kind":"concept or proper_noun","reason":"reason"}]}.`;
 
 const DEFAULT_SETTINGS: PluginSettings = {
 	apiUrl: "https://api.openai.com/v1/chat/completions",
@@ -183,11 +180,11 @@ export default class AiTagSuggestionsPlugin extends Plugin {
 				messages: [
 					{
 						role: "system",
-						content: `${this.settings.systemPrompt.trim()}\n\n${OUTPUT_FORMAT_INSTRUCTION[getLocale()]}`,
+						content: `${this.settings.systemPrompt.trim()}\n\n${OUTPUT_FORMAT_INSTRUCTION}`,
 					},
 					{
 						role: "user",
-						content: `最大${this.settings.maxTags}件で抽出してください。\n\nVault内の既存タグ一覧（表記の統一・類義語の参考）:\n${JSON.stringify(vaultTags)}\n\nこのノートにすでに付いているタグ（重複候補にしない）:\n${JSON.stringify(currentTags)}\n\n本文:\n${body}`,
+						content: `Return up to ${this.settings.maxTags} suggestions.\n\nExisting tags in the vault (for consistent spelling and similar terms):\n${JSON.stringify(vaultTags)}\n\nTags already on this note (do not suggest duplicates):\n${JSON.stringify(currentTags)}\n\nNote text:\n${body}`,
 					},
 				],
 			}),
@@ -195,21 +192,21 @@ export default class AiTagSuggestionsPlugin extends Plugin {
 
 		if (response.status < 200 || response.status >= 300) {
 			const detail = (response.json as ChatCompletionResponse | undefined)?.error?.message;
-			throw new Error(detail || `APIがHTTP ${response.status}を返しました。`);
+			throw new Error(detail || `The API returned HTTP ${response.status}.`);
 		}
 
 		const payload = response.json as ChatCompletionResponse;
 		const content = payload.choices?.[0]?.message?.content;
-		if (!content) throw new Error("API応答に候補データがありません。");
+		if (!content) throw new Error("The API response contains no suggestion data.");
 
 		let parsed: unknown;
 		try {
 			parsed = JSON.parse(content);
 		} catch {
-			throw new Error("API応答をJSONとして読み取れませんでした。");
+			throw new Error("The API response could not be parsed as JSON.");
 		}
 		if (!parsed || typeof parsed !== "object" || !Array.isArray((parsed as { tags?: unknown }).tags)) {
-			throw new Error("API応答にtags配列がありません。");
+			throw new Error("The API response does not contain a tags array.");
 		}
 
 		return normalizeCandidates((parsed as { tags: unknown[] }).tags, currentTags, this.settings.maxTags);
