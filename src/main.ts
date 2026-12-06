@@ -284,7 +284,7 @@ class TagPreviewModal extends Modal {
 			});
 			const details = row.createDiv();
 			details.createEl("strong", { text: `#${candidate.tag}` });
-			details.createEl("small", { text: `${candidate.kind === "proper_noun" ? t("properNoun") as string : t("concept") as string}${candidate.reason ? ` · ${candidate.reason}` : ""}` });
+			details.createEl("small", { text: `${candidate.kind === "proper_noun" ? t("properNoun") as string : t("concept") as string}${candidate.reason ? `: ${candidate.reason}` : ""}` });
 		}
 
 		const actions = contentEl.createDiv({ cls: "modal-button-container" });
