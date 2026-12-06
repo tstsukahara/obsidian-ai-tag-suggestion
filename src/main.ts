@@ -12,6 +12,7 @@ import {
 	getLanguage,
 	requestUrl,
 } from "obsidian";
+import type { SettingDefinitionItem } from "obsidian";
 import { existingTagList, normalizeCandidates, tagKey, type TagCandidate } from "./tag-utils";
 
 interface PluginSettings {
@@ -310,6 +311,89 @@ class AiTagSettingTab extends PluginSettingTab {
 		super(app, plugin);
 	}
 
+	/** Used by Obsidian 1.13.0 and newer. Keep display() below for 1.11.4. */
+	getSettingDefinitions(): SettingDefinitionItem[] {
+		return [
+			{
+				type: "group",
+				heading: t("heading") as string,
+				items: [
+					{
+						name: t("privacy") as string,
+						render: (setting) => {
+							setting.setName(t("privacy") as string);
+						},
+					},
+					{
+						name: t("apiUrl") as string,
+						desc: t("apiUrlDesc") as string,
+						aliases: ["endpoint", "URL"],
+						control: { type: "text", key: "apiUrl", defaultValue: DEFAULT_SETTINGS.apiUrl },
+					},
+					{
+						name: t("model") as string,
+						control: { type: "text", key: "model", defaultValue: DEFAULT_SETTINGS.model },
+					},
+					{
+						name: t("apiKey") as string,
+						desc: t("secretDesc") as string,
+						render: (setting) => {
+							setting.setName(t("apiKey") as string).setDesc(t("secretDesc") as string);
+							setting.addComponent((element) => new SecretComponent(this.app, element)
+								.setValue(this.plugin.settings.secretName)
+								.onChange(async (value) => {
+									this.plugin.settings.secretName = value ?? "";
+									await this.plugin.saveSettings();
+								}));
+						},
+					},
+					{
+						name: t("prompt") as string,
+						desc: t("promptDesc") as string,
+						aliases: ["system prompt", "指示"],
+						control: { type: "textarea", key: "systemPrompt", defaultValue: defaultPrompt(getLocale()), rows: 12 },
+					},
+					{
+						name: t("reset") as string,
+						desc: t("resetDesc") as string,
+						render: (setting) => {
+							setting.setName(t("reset") as string).setDesc(t("resetDesc") as string);
+							setting.addButton((button) => button
+								.setButtonText(t("resetButton") as string)
+								.onClick(async () => {
+									this.plugin.settings.systemPrompt = defaultPrompt(getLocale());
+									await this.plugin.saveSettings();
+									this.update();
+								}));
+						},
+					},
+					{
+						name: t("maxTags") as string,
+						control: {
+							type: "number",
+							key: "maxTags",
+							defaultValue: DEFAULT_SETTINGS.maxTags,
+							min: 1,
+							max: 30,
+							step: 1,
+							validate: (value) => Number.isInteger(value) && value >= 1 && value <= 30 ? undefined : (t("maxTags") as string),
+						},
+					},
+				],
+			},
+		];
+	}
+
+	getControlValue(key: string): unknown {
+		return (this.plugin.settings as unknown as Record<string, unknown>)[key];
+	}
+
+	async setControlValue(key: string, value: unknown): Promise<void> {
+		(this.plugin.settings as unknown as Record<string, unknown>)[key] = value;
+		await this.plugin.saveSettings();
+	}
+
+	// Obsidian versions before 1.13.0 use this imperative settings UI.
 	display(): void {
 		const { containerEl } = this;
 		containerEl.empty();
