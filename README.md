@@ -13,7 +13,7 @@ Suggest tags for the note that you are editing. The plugin finds key terms and p
 
 ## Requirements
 
-- Obsidian 1.11.4 or later.
+- Obsidian 1.13.0 or later.
 - An API provider with an OpenAI-compatible Chat Completions endpoint.
 - An API key for that provider.
 
@@ -70,7 +70,7 @@ Use `npm run build` to create a production build. Use `npm test` to run the unit
 
 ## 必要なもの
 
-- Obsidian 1.11.4以降
+- Obsidian 1.13.0以降
 - OpenAI互換のChat Completions API
 - APIキー
 
