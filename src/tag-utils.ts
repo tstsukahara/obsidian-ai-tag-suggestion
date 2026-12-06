@@ -57,7 +57,7 @@ export function existingTagList(value: unknown): string[] {
 	if (value === undefined || value === null) return [];
 	if (typeof value === "string") return [value];
 	if (Array.isArray(value) && value.every((tag) => typeof tag === "string")) {
-		return value as string[];
+		return value;
 	}
 	throw new Error("YAML frontmatter の tags は文字列または文字列配列である必要があります。");
 }

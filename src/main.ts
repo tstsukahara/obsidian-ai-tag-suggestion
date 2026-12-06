@@ -237,7 +237,8 @@ export default class AiTagSuggestionsPlugin extends Plugin {
 			const selectedKeys = new Set(candidates.map((candidate) => tagKey(candidate.tag)));
 			let added = 0;
 			await this.app.fileManager.processFrontMatter(file, (frontmatter) => {
-				const current = existingTagList(frontmatter.tags);
+				const frontmatterData = frontmatter as Record<string, unknown>;
+				const current = existingTagList(frontmatterData.tags);
 				const keys = new Set(current.map(tagKey));
 				for (const candidate of candidates) {
 					if (!selectedKeys.has(tagKey(candidate.tag)) || keys.has(tagKey(candidate.tag))) continue;
@@ -245,7 +246,7 @@ export default class AiTagSuggestionsPlugin extends Plugin {
 					keys.add(tagKey(candidate.tag));
 					added++;
 				}
-				frontmatter.tags = current;
+				frontmatterData.tags = current;
 			});
 			new Notice(added ? (TEXT[getLocale()].added(added)) : t("alreadyAdded") as string);
 		} catch (error) {
@@ -312,7 +313,9 @@ class AiTagSettingTab extends PluginSettingTab {
 	display(): void {
 		const { containerEl } = this;
 		containerEl.empty();
-		containerEl.createEl("h2", { text: t("heading") as string });
+		new Setting(containerEl)
+			.setName(t("heading") as string)
+			.setHeading();
 		containerEl.createEl("p", { text: t("privacy") as string });
 
 		new Setting(containerEl)
@@ -351,7 +354,7 @@ class AiTagSettingTab extends PluginSettingTab {
 			.setDesc(t("promptDesc") as string)
 			.addTextArea((text) => {
 				text.inputEl.rows = 12;
-				text.inputEl.style.width = "100%";
+				text.inputEl.addClass("ai-tag-system-prompt");
 				text.setValue(this.plugin.settings.systemPrompt);
 				text.onChange(async (value) => {
 					this.plugin.settings.systemPrompt = value;
