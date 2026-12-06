@@ -68,7 +68,7 @@ const OUTPUT_FORMAT_INSTRUCTION = `Return only a JSON object in this format: {"t
 
 const DEFAULT_SETTINGS: PluginSettings = {
 	apiUrl: "https://api.openai.com/v1/chat/completions",
-	model: "gpt-4o-mini",
+	model: "gpt-6-luna",
 	secretName: "",
 	maxTags: 6,
 	systemPrompt: DEFAULT_SYSTEM_PROMPT_EN,
@@ -284,7 +284,7 @@ class TagPreviewModal extends Modal {
 			});
 			const details = row.createDiv();
 			details.createEl("strong", { text: `#${candidate.tag}` });
-			details.createEl("small", { text: `${candidate.kind === "proper_noun" ? t("properNoun") as string : t("concept") as string}${candidate.reason ? ` · ${candidate.reason}` : ""}` });
+			details.createEl("small", { text: `${candidate.kind === "proper_noun" ? t("properNoun") as string : t("concept") as string}${candidate.reason ? `: ${candidate.reason}` : ""}` });
 		}
 
 		const actions = contentEl.createDiv({ cls: "modal-button-container" });
