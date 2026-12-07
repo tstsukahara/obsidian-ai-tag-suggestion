@@ -1,7 +1,7 @@
 {
   "id": "ai-tag-suggestion",
   "name": "AI Tag Suggestions",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "minAppVersion": "1.13.0",
   "description": "Suggest tags from important terms and named entities in your notes.",
   "author": "tstsukahara",
