@@ -25,3 +25,12 @@ test("reads supported frontmatter tags and rejects malformed values", () => {
 	assert.deepEqual(existingTagList(["memo", "東京"]), ["memo", "東京"]);
 	assert.throws(() => existingTagList({ unexpected: true }), /must be a string or an array of strings/);
 });
+
+test("excludes the note basename before applying the suggestion limit", () => {
+	const candidates = normalizeCandidates([
+		{ tag: "#ガイド-AI", kind: "concept" },
+		{ tag: "ガイドAI活用", kind: "concept" },
+	], ["ガイド ai"], 1);
+
+	assert.deepEqual(candidates.map(({ tag }) => tag), ["ガイドAI活用"]);
+});

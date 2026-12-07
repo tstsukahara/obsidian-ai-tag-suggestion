@@ -224,7 +224,7 @@ export default class AiTagSuggestionsPlugin extends Plugin {
 			throw new Error("The API response does not contain a tags array.");
 		}
 
-		return normalizeCandidates((parsed as { tags: unknown[] }).tags, [...currentTags, ...shownTags], limit);
+		return normalizeCandidates((parsed as { tags: unknown[] }).tags, [file.basename, ...currentTags, ...shownTags], limit);
 	}
 
 	private collectVaultTags(): string[] {
