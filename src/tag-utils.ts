@@ -18,17 +18,17 @@ export function normalizeTag(value: string): string {
 }
 
 export function tagKey(value: string): string {
-	return normalizeTag(value).replace(/-/gu, "").toLocaleLowerCase();
+	return normalizeTag(value).normalize("NFC").replace(/-/gu, "").toLocaleLowerCase();
 }
 
 export function normalizeCandidates(
 	items: unknown,
-	existingTags: string[],
+	excludedTags: string[],
 	maxTags: number,
 ): TagCandidate[] {
 	if (!Array.isArray(items)) return [];
 
-	const existing = new Set(existingTags.map(tagKey));
+	const excluded = new Set(excludedTags.map(tagKey));
 	const seen = new Set<string>();
 	const result: TagCandidate[] = [];
 
@@ -38,7 +38,7 @@ export function normalizeCandidates(
 		if (typeof candidate.tag !== "string") continue;
 		const tag = normalizeTag(candidate.tag);
 		const key = tagKey(tag);
-		if (!tag || existing.has(key) || seen.has(key)) continue;
+		if (!tag || excluded.has(key) || seen.has(key)) continue;
 		if (candidate.kind !== "concept" && candidate.kind !== "proper_noun") continue;
 
 		seen.add(key);
