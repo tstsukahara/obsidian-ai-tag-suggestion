@@ -2,6 +2,8 @@
 
 Suggest tags for the note that you are editing. The plugin finds key terms and proper nouns. You can review the suggestions before you add them to the note's YAML frontmatter.
 
+![Review English tag suggestions and add selected tags to a note](images/ai-tag-suggestion-demo.gif)
+
 ## Features
 
 - Suggest key terms and proper nouns, such as people, organizations, products, and places.
